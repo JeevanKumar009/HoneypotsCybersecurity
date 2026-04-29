@@ -1,0 +1,166 @@
+2026-03-19 10:30:44,635 - INFO - [SIMULATION] ========================================
+2026-03-19 10:30:44,636 - INFO - [SIMULATION] Security Simulation Started
+2026-03-19 10:30:44,637 - INFO - [SIMULATION] Log file: C:\Users\itsme\OneDrive\Desktop\Project version 1\HoneypotsCybersecurity\security_simulation.log
+2026-03-19 10:30:44,637 - INFO - [SIMULATION] Timestamp: 2026-03-19 10:30:44.637984
+2026-03-19 10:30:44,638 - INFO - [SIMULATION] ========================================
+2026-03-19 10:30:45,075 - INFO - [HONEYPOT] Starting on 192.168.0.6:9999
+2026-03-19 10:30:47,077 - INFO - [SIMULATION] Starting attack simulation...
+2026-03-19 10:30:47,077 - INFO - [SIMULATION] Incoming packet: 'exploit SQL injection' from 192.168.1.25
+2026-03-19 10:30:47,078 - ERROR - [IDPS] CRITICAL THREAT - Exploit Attempt detected: keyword 'exploit' from 192.168.1.25
+2026-03-19 10:30:47,079 - WARNING - [FIREWALL] Blocking IP address: 192.168.1.25
+2026-03-19 10:30:47,079 - WARNING - [SOC-SOAR] Incident triggered: {'ip': '192.168.1.25', 'description': 'exploit SQL injection', 'threat_type': 'exploit', 'category': 'Exploit Attempt', 'severity': 'CRITICAL'}
+2026-03-19 10:30:47,080 - INFO - [SOC-SOAR] Action taken: Auto-quarantine 192.168.1.25
+2026-03-19 10:30:47,080 - INFO - [SIEM] Event collected: {'ip': '192.168.1.25', 'description': 'exploit SQL injection', 'detection': {'suspicious': True, 'threat_type': 'exploit', 'category': 'Exploit Attempt', 'severity': 'CRITICAL', 'keyword': 'exploit', 'source_ip': '192.168.1.25', 'timestamp': '2026-03-19 10:30:47', 'details': 'exploit SQL injection'}}
+2026-03-19 10:30:47,417 - INFO - [SIMULATION] Incoming packet: 'port scan attempt' from 192.168.1.25
+2026-03-19 10:30:47,417 - WARNING - [IDPS] MEDIUM THREAT - Reconnaissance detected: keyword 'scan' from 192.168.1.25
+2026-03-19 10:30:47,418 - INFO - [FIREWALL] IP 192.168.1.25 already blocked
+2026-03-19 10:30:47,418 - WARNING - [SOC-SOAR] Incident triggered: {'ip': '192.168.1.25', 'description': 'port scan attempt', 'threat_type': 'reconnaissance', 'category': 'Reconnaissance', 'severity': 'MEDIUM'}
+2026-03-19 10:30:47,419 - INFO - [SOC-SOAR] 192.168.1.25 already quarantined
+2026-03-19 10:30:47,420 - INFO - [SIEM] Event collected: {'ip': '192.168.1.25', 'description': 'port scan attempt', 'detection': {'suspicious': True, 'threat_type': 'reconnaissance', 'category': 'Reconnaissance', 'severity': 'MEDIUM', 'keyword': 'scan', 'source_ip': '192.168.1.25', 'timestamp': '2026-03-19 10:30:47', 'details': 'port scan attempt'}}
+2026-03-19 10:30:47,669 - INFO - [SIMULATION] Incoming packet: 'normal login' from 192.168.1.25
+2026-03-19 10:30:47,670 - INFO - [IDPS] Normal traffic detected from 192.168.1.25
+2026-03-19 10:30:48,105 - INFO - [SIMULATION] Incoming packet: 'normal login' from 192.168.1.100
+2026-03-19 10:30:48,107 - INFO - [IDPS] Normal traffic detected from 192.168.1.100
+2026-03-19 10:30:48,525 - INFO - [SIMULATION] Incoming packet: 'reconnaissance scan' from 192.168.1.20
+2026-03-19 10:30:48,530 - WARNING - [IDPS] MEDIUM THREAT - Reconnaissance detected: keyword 'scan' from 192.168.1.20
+2026-03-19 10:30:48,534 - WARNING - [FIREWALL] Blocking IP address: 192.168.1.20
+2026-03-19 10:30:48,541 - WARNING - [SOC-SOAR] Incident triggered: {'ip': '192.168.1.20', 'description': 'reconnaissance scan', 'threat_type': 'reconnaissance', 'category': 'Reconnaissance', 'severity': 'MEDIUM'}
+2026-03-19 10:30:48,544 - INFO - [SOC-SOAR] Action taken: Auto-quarantine 192.168.1.20
+2026-03-19 10:30:48,544 - INFO - [SIEM] Event collected: {'ip': '192.168.1.20', 'description': 'reconnaissance scan', 'detection': {'suspicious': True, 'threat_type': 'reconnaissance', 'category': 'Reconnaissance', 'severity': 'MEDIUM', 'keyword': 'scan', 'source_ip': '192.168.1.20', 'timestamp': '2026-03-19 10:30:48', 'details': 'reconnaissance scan'}}
+2026-03-19 10:30:48,924 - INFO - [SIMULATION] Incoming packet: 'phishing payload' from 192.168.1.25
+2026-03-19 10:30:48,926 - WARNING - [IDPS] HIGH THREAT - Phishing Attempt detected: keyword 'phishing' from 192.168.1.25
+2026-03-19 10:30:48,929 - INFO - [FIREWALL] IP 192.168.1.25 already blocked
+2026-03-19 10:30:48,933 - WARNING - [SOC-SOAR] Incident triggered: {'ip': '192.168.1.25', 'description': 'phishing payload', 'threat_type': 'phishing', 'category': 'Phishing Attempt', 'severity': 'HIGH'}
+2026-03-19 10:30:48,939 - INFO - [SOC-SOAR] 192.168.1.25 already quarantined
+2026-03-19 10:30:48,941 - INFO - [SIEM] Event collected: {'ip': '192.168.1.25', 'description': 'phishing payload', 'detection': {'suspicious': True, 'threat_type': 'phishing', 'category': 'Phishing Attempt', 'severity': 'HIGH', 'keyword': 'phishing', 'source_ip': '192.168.1.25', 'timestamp': '2026-03-19 10:30:48', 'details': 'phishing payload'}}
+2026-03-19 10:30:49,331 - INFO - [SIMULATION] Incoming packet: 'safe browsing' from 192.168.1.50
+2026-03-19 10:30:49,335 - INFO - [IDPS] Normal traffic detected from 192.168.1.50
+2026-03-19 10:30:49,798 - INFO - [SIMULATION] Incoming packet: 'malware upload' from 192.168.1.25
+2026-03-19 10:30:49,804 - WARNING - [IDPS] HIGH THREAT - Malware Detection detected: keyword 'malware' from 192.168.1.25
+2026-03-19 10:30:49,805 - INFO - [FIREWALL] IP 192.168.1.25 already blocked
+2026-03-19 10:30:49,805 - WARNING - [SOC-SOAR] Incident triggered: {'ip': '192.168.1.25', 'description': 'malware upload', 'threat_type': 'malware', 'category': 'Malware Detection', 'severity': 'HIGH'}
+2026-03-19 10:30:49,806 - INFO - [SOC-SOAR] 192.168.1.25 already quarantined
+2026-03-19 10:30:49,806 - INFO - [SIEM] Event collected: {'ip': '192.168.1.25', 'description': 'malware upload', 'detection': {'suspicious': True, 'threat_type': 'malware', 'category': 'Malware Detection', 'severity': 'HIGH', 'keyword': 'malware', 'source_ip': '192.168.1.25', 'timestamp': '2026-03-19 10:30:49', 'details': 'malware upload'}}
+2026-03-19 10:30:50,233 - INFO - [SIMULATION] Incoming packet: 'hacked shell' from 192.168.1.100
+2026-03-19 10:30:50,233 - ERROR - [IDPS] CRITICAL THREAT - Intrusion Attempt detected: keyword 'hacked' from 192.168.1.100
+2026-03-19 10:30:50,235 - WARNING - [FIREWALL] Blocking IP address: 192.168.1.100
+2026-03-19 10:30:50,235 - WARNING - [SOC-SOAR] Incident triggered: {'ip': '192.168.1.100', 'description': 'hacked shell', 'threat_type': 'intrusion', 'category': 'Intrusion Attempt', 'severity': 'CRITICAL'}
+2026-03-19 10:30:50,236 - INFO - [SOC-SOAR] Action taken: Auto-quarantine 192.168.1.100
+2026-03-19 10:30:50,237 - INFO - [SIEM] Event collected: {'ip': '192.168.1.100', 'description': 'hacked shell', 'detection': {'suspicious': True, 'threat_type': 'intrusion', 'category': 'Intrusion Attempt', 'severity': 'CRITICAL', 'keyword': 'hacked', 'source_ip': '192.168.1.100', 'timestamp': '2026-03-19 10:30:50', 'details': 'hacked shell'}}
+2026-03-19 10:30:50,629 - INFO - [SIMULATION] Incoming packet: 'normal login' from 192.168.1.15
+2026-03-19 10:30:50,632 - INFO - [IDPS] Normal traffic detected from 192.168.1.15
+2026-03-19 10:30:50,747 - INFO - [SIMULATION] Incoming packet: 'phishing payload' from 192.168.1.100
+2026-03-19 10:30:50,747 - WARNING - [IDPS] HIGH THREAT - Phishing Attempt detected: keyword 'phishing' from 192.168.1.100
+2026-03-19 10:30:50,748 - INFO - [FIREWALL] IP 192.168.1.100 already blocked
+2026-03-19 10:30:50,749 - WARNING - [SOC-SOAR] Incident triggered: {'ip': '192.168.1.100', 'description': 'phishing payload', 'threat_type': 'phishing', 'category': 'Phishing Attempt', 'severity': 'HIGH'}
+2026-03-19 10:30:50,750 - INFO - [SOC-SOAR] 192.168.1.100 already quarantined
+2026-03-19 10:30:50,750 - INFO - [SIEM] Event collected: {'ip': '192.168.1.100', 'description': 'phishing payload', 'detection': {'suspicious': True, 'threat_type': 'phishing', 'category': 'Phishing Attempt', 'severity': 'HIGH', 'keyword': 'phishing', 'source_ip': '192.168.1.100', 'timestamp': '2026-03-19 10:30:50', 'details': 'phishing payload'}}
+2026-03-19 10:30:51,091 - INFO - [SIMULATION] Incoming packet: 'phishing payload' from 192.168.1.10
+2026-03-19 10:30:51,094 - WARNING - [IDPS] HIGH THREAT - Phishing Attempt detected: keyword 'phishing' from 192.168.1.10
+2026-03-19 10:30:51,095 - WARNING - [FIREWALL] Blocking IP address: 192.168.1.10
+2026-03-19 10:30:51,095 - WARNING - [SOC-SOAR] Incident triggered: {'ip': '192.168.1.10', 'description': 'phishing payload', 'threat_type': 'phishing', 'category': 'Phishing Attempt', 'severity': 'HIGH'}
+2026-03-19 10:30:51,096 - INFO - [SOC-SOAR] Action taken: Auto-quarantine 192.168.1.10
+2026-03-19 10:30:51,096 - INFO - [SIEM] Event collected: {'ip': '192.168.1.10', 'description': 'phishing payload', 'detection': {'suspicious': True, 'threat_type': 'phishing', 'category': 'Phishing Attempt', 'severity': 'HIGH', 'keyword': 'phishing', 'source_ip': '192.168.1.10', 'timestamp': '2026-03-19 10:30:51', 'details': 'phishing payload'}}
+2026-03-19 10:30:51,468 - INFO - [SIMULATION] Incoming packet: 'ddos attempt' from 192.168.1.20
+2026-03-19 10:30:51,469 - ERROR - [IDPS] CRITICAL THREAT - DDoS Attack detected: keyword 'ddos' from 192.168.1.20
+2026-03-19 10:30:51,470 - INFO - [FIREWALL] IP 192.168.1.20 already blocked
+2026-03-19 10:30:51,471 - WARNING - [SOC-SOAR] Incident triggered: {'ip': '192.168.1.20', 'description': 'ddos attempt', 'threat_type': 'ddos', 'category': 'DDoS Attack', 'severity': 'CRITICAL'}
+2026-03-19 10:30:51,471 - INFO - [SOC-SOAR] 192.168.1.20 already quarantined
+2026-03-19 10:30:51,472 - INFO - [SIEM] Event collected: {'ip': '192.168.1.20', 'description': 'ddos attempt', 'detection': {'suspicious': True, 'threat_type': 'ddos', 'category': 'DDoS Attack', 'severity': 'CRITICAL', 'keyword': 'ddos', 'source_ip': '192.168.1.20', 'timestamp': '2026-03-19 10:30:51', 'details': 'ddos attempt'}}
+2026-03-19 10:30:51,960 - INFO - [SIMULATION] Incoming packet: 'malware upload' from 192.168.1.50
+2026-03-19 10:30:51,964 - WARNING - [IDPS] HIGH THREAT - Malware Detection detected: keyword 'malware' from 192.168.1.50
+2026-03-19 10:30:51,965 - WARNING - [FIREWALL] Blocking IP address: 192.168.1.50
+2026-03-19 10:30:51,965 - WARNING - [SOC-SOAR] Incident triggered: {'ip': '192.168.1.50', 'description': 'malware upload', 'threat_type': 'malware', 'category': 'Malware Detection', 'severity': 'HIGH'}
+2026-03-19 10:30:51,965 - INFO - [SOC-SOAR] Action taken: Auto-quarantine 192.168.1.50
+2026-03-19 10:30:51,966 - INFO - [SIEM] Event collected: {'ip': '192.168.1.50', 'description': 'malware upload', 'detection': {'suspicious': True, 'threat_type': 'malware', 'category': 'Malware Detection', 'severity': 'HIGH', 'keyword': 'malware', 'source_ip': '192.168.1.50', 'timestamp': '2026-03-19 10:30:51', 'details': 'malware upload'}}
+2026-03-19 10:30:52,291 - INFO - [SIMULATION] Incoming packet: 'safe browsing' from 192.168.1.100
+2026-03-19 10:30:52,292 - INFO - [IDPS] Normal traffic detected from 192.168.1.100
+2026-03-19 10:30:52,678 - INFO - [SIMULATION] Incoming packet: 'exploit SQL injection' from 192.168.1.200
+2026-03-19 10:30:52,681 - ERROR - [IDPS] CRITICAL THREAT - Exploit Attempt detected: keyword 'exploit' from 192.168.1.200
+2026-03-19 10:30:52,682 - WARNING - [FIREWALL] Blocking IP address: 192.168.1.200
+2026-03-19 10:30:52,682 - WARNING - [SOC-SOAR] Incident triggered: {'ip': '192.168.1.200', 'description': 'exploit SQL injection', 'threat_type': 'exploit', 'category': 'Exploit Attempt', 'severity': 'CRITICAL'}
+2026-03-19 10:30:52,684 - INFO - [SOC-SOAR] Action taken: Auto-quarantine 192.168.1.200
+2026-03-19 10:30:52,688 - INFO - [SIEM] Event collected: {'ip': '192.168.1.200', 'description': 'exploit SQL injection', 'detection': {'suspicious': True, 'threat_type': 'exploit', 'category': 'Exploit Attempt', 'severity': 'CRITICAL', 'keyword': 'exploit', 'source_ip': '192.168.1.200', 'timestamp': '2026-03-19 10:30:52', 'details': 'exploit SQL injection'}}
+2026-03-19 10:30:53,055 - INFO - [SIMULATION] Incoming packet: 'reconnaissance scan' from 192.168.1.100
+2026-03-19 10:30:53,056 - WARNING - [IDPS] MEDIUM THREAT - Reconnaissance detected: keyword 'scan' from 192.168.1.100
+2026-03-19 10:30:53,057 - INFO - [FIREWALL] IP 192.168.1.100 already blocked
+2026-03-19 10:30:53,058 - WARNING - [SOC-SOAR] Incident triggered: {'ip': '192.168.1.100', 'description': 'reconnaissance scan', 'threat_type': 'reconnaissance', 'category': 'Reconnaissance', 'severity': 'MEDIUM'}
+2026-03-19 10:30:53,058 - INFO - [SOC-SOAR] 192.168.1.100 already quarantined
+2026-03-19 10:30:53,060 - INFO - [SIEM] Event collected: {'ip': '192.168.1.100', 'description': 'reconnaissance scan', 'detection': {'suspicious': True, 'threat_type': 'reconnaissance', 'category': 'Reconnaissance', 'severity': 'MEDIUM', 'keyword': 'scan', 'source_ip': '192.168.1.100', 'timestamp': '2026-03-19 10:30:53', 'details': 'reconnaissance scan'}}
+2026-03-19 10:30:53,226 - INFO - [SIMULATION] Incoming packet: 'reconnaissance scan' from 192.168.1.15
+2026-03-19 10:30:53,226 - WARNING - [IDPS] MEDIUM THREAT - Reconnaissance detected: keyword 'scan' from 192.168.1.15
+2026-03-19 10:30:53,226 - WARNING - [FIREWALL] Blocking IP address: 192.168.1.15
+2026-03-19 10:30:53,228 - WARNING - [SOC-SOAR] Incident triggered: {'ip': '192.168.1.15', 'description': 'reconnaissance scan', 'threat_type': 'reconnaissance', 'category': 'Reconnaissance', 'severity': 'MEDIUM'}
+2026-03-19 10:30:53,228 - INFO - [SOC-SOAR] Action taken: Auto-quarantine 192.168.1.15
+2026-03-19 10:30:53,229 - INFO - [SIEM] Event collected: {'ip': '192.168.1.15', 'description': 'reconnaissance scan', 'detection': {'suspicious': True, 'threat_type': 'reconnaissance', 'category': 'Reconnaissance', 'severity': 'MEDIUM', 'keyword': 'scan', 'source_ip': '192.168.1.15', 'timestamp': '2026-03-19 10:30:53', 'details': 'reconnaissance scan'}}
+2026-03-19 10:30:53,718 - INFO - [SIMULATION] Incoming packet: 'hacked shell' from 192.168.1.50
+2026-03-19 10:30:53,721 - ERROR - [IDPS] CRITICAL THREAT - Intrusion Attempt detected: keyword 'hacked' from 192.168.1.50
+2026-03-19 10:30:53,721 - INFO - [FIREWALL] IP 192.168.1.50 already blocked
+2026-03-19 10:30:53,722 - WARNING - [SOC-SOAR] Incident triggered: {'ip': '192.168.1.50', 'description': 'hacked shell', 'threat_type': 'intrusion', 'category': 'Intrusion Attempt', 'severity': 'CRITICAL'}
+2026-03-19 10:30:53,722 - INFO - [SOC-SOAR] 192.168.1.50 already quarantined
+2026-03-19 10:30:53,722 - INFO - [SIEM] Event collected: {'ip': '192.168.1.50', 'description': 'hacked shell', 'detection': {'suspicious': True, 'threat_type': 'intrusion', 'category': 'Intrusion Attempt', 'severity': 'CRITICAL', 'keyword': 'hacked', 'source_ip': '192.168.1.50', 'timestamp': '2026-03-19 10:30:53', 'details': 'hacked shell'}}
+2026-03-19 10:30:54,071 - INFO - [SIMULATION] Incoming packet: 'phishing payload' from 192.168.1.15
+2026-03-19 10:30:54,071 - WARNING - [IDPS] HIGH THREAT - Phishing Attempt detected: keyword 'phishing' from 192.168.1.15
+2026-03-19 10:30:54,072 - INFO - [FIREWALL] IP 192.168.1.15 already blocked
+2026-03-19 10:30:54,072 - WARNING - [SOC-SOAR] Incident triggered: {'ip': '192.168.1.15', 'description': 'phishing payload', 'threat_type': 'phishing', 'category': 'Phishing Attempt', 'severity': 'HIGH'}
+2026-03-19 10:30:54,072 - INFO - [SOC-SOAR] 192.168.1.15 already quarantined
+2026-03-19 10:30:54,073 - INFO - [SIEM] Event collected: {'ip': '192.168.1.15', 'description': 'phishing payload', 'detection': {'suspicious': True, 'threat_type': 'phishing', 'category': 'Phishing Attempt', 'severity': 'HIGH', 'keyword': 'phishing', 'source_ip': '192.168.1.15', 'timestamp': '2026-03-19 10:30:54', 'details': 'phishing payload'}}
+2026-03-19 10:30:54,191 - INFO - [SIMULATION] Incoming packet: 'port scan attempt' from 192.168.1.50
+2026-03-19 10:30:54,194 - WARNING - [IDPS] MEDIUM THREAT - Reconnaissance detected: keyword 'scan' from 192.168.1.50
+2026-03-19 10:30:54,196 - INFO - [FIREWALL] IP 192.168.1.50 already blocked
+2026-03-19 10:30:54,196 - WARNING - [SOC-SOAR] Incident triggered: {'ip': '192.168.1.50', 'description': 'port scan attempt', 'threat_type': 'reconnaissance', 'category': 'Reconnaissance', 'severity': 'MEDIUM'}
+2026-03-19 10:30:54,201 - INFO - [SOC-SOAR] 192.168.1.50 already quarantined
+2026-03-19 10:30:54,205 - INFO - [SIEM] Event collected: {'ip': '192.168.1.50', 'description': 'port scan attempt', 'detection': {'suspicious': True, 'threat_type': 'reconnaissance', 'category': 'Reconnaissance', 'severity': 'MEDIUM', 'keyword': 'scan', 'source_ip': '192.168.1.50', 'timestamp': '2026-03-19 10:30:54', 'details': 'port scan attempt'}}
+2026-03-19 10:30:54,389 - INFO - [SIMULATION] Incoming packet: 'safe browsing' from 192.168.1.100
+2026-03-19 10:30:54,389 - INFO - [IDPS] Normal traffic detected from 192.168.1.100
+2026-03-19 10:30:54,874 - INFO - [SIMULATION] Incoming packet: 'phishing payload' from 192.168.1.200
+2026-03-19 10:30:54,889 - WARNING - [IDPS] HIGH THREAT - Phishing Attempt detected: keyword 'phishing' from 192.168.1.200
+2026-03-19 10:30:54,892 - INFO - [FIREWALL] IP 192.168.1.200 already blocked
+2026-03-19 10:30:54,902 - WARNING - [SOC-SOAR] Incident triggered: {'ip': '192.168.1.200', 'description': 'phishing payload', 'threat_type': 'phishing', 'category': 'Phishing Attempt', 'severity': 'HIGH'}
+2026-03-19 10:30:54,910 - INFO - [SOC-SOAR] 192.168.1.200 already quarantined
+2026-03-19 10:30:54,913 - INFO - [SIEM] Event collected: {'ip': '192.168.1.200', 'description': 'phishing payload', 'detection': {'suspicious': True, 'threat_type': 'phishing', 'category': 'Phishing Attempt', 'severity': 'HIGH', 'keyword': 'phishing', 'source_ip': '192.168.1.200', 'timestamp': '2026-03-19 10:30:54', 'details': 'phishing payload'}}
+2026-03-19 10:30:55,289 - INFO - [SIMULATION] Incoming packet: 'reconnaissance scan' from 192.168.1.100
+2026-03-19 10:30:55,292 - WARNING - [IDPS] MEDIUM THREAT - Reconnaissance detected: keyword 'scan' from 192.168.1.100
+2026-03-19 10:30:55,292 - INFO - [FIREWALL] IP 192.168.1.100 already blocked
+2026-03-19 10:30:55,294 - WARNING - [SOC-SOAR] Incident triggered: {'ip': '192.168.1.100', 'description': 'reconnaissance scan', 'threat_type': 'reconnaissance', 'category': 'Reconnaissance', 'severity': 'MEDIUM'}
+2026-03-19 10:30:55,294 - INFO - [SOC-SOAR] 192.168.1.100 already quarantined
+2026-03-19 10:30:55,295 - INFO - [SIEM] Event collected: {'ip': '192.168.1.100', 'description': 'reconnaissance scan', 'detection': {'suspicious': True, 'threat_type': 'reconnaissance', 'category': 'Reconnaissance', 'severity': 'MEDIUM', 'keyword': 'scan', 'source_ip': '192.168.1.100', 'timestamp': '2026-03-19 10:30:55', 'details': 'reconnaissance scan'}}
+2026-03-19 10:30:55,794 - INFO - [SIMULATION] Incoming packet: 'hacked shell' from 192.168.1.20
+2026-03-19 10:30:55,795 - ERROR - [IDPS] CRITICAL THREAT - Intrusion Attempt detected: keyword 'hacked' from 192.168.1.20
+2026-03-19 10:30:55,796 - INFO - [FIREWALL] IP 192.168.1.20 already blocked
+2026-03-19 10:30:55,796 - WARNING - [SOC-SOAR] Incident triggered: {'ip': '192.168.1.20', 'description': 'hacked shell', 'threat_type': 'intrusion', 'category': 'Intrusion Attempt', 'severity': 'CRITICAL'}
+2026-03-19 10:30:55,797 - INFO - [SOC-SOAR] 192.168.1.20 already quarantined
+2026-03-19 10:30:55,797 - INFO - [SIEM] Event collected: {'ip': '192.168.1.20', 'description': 'hacked shell', 'detection': {'suspicious': True, 'threat_type': 'intrusion', 'category': 'Intrusion Attempt', 'severity': 'CRITICAL', 'keyword': 'hacked', 'source_ip': '192.168.1.20', 'timestamp': '2026-03-19 10:30:55', 'details': 'hacked shell'}}
+2026-03-19 10:30:56,213 - INFO - [SIMULATION] Incoming packet: 'malware upload' from 192.168.1.20
+2026-03-19 10:30:56,216 - WARNING - [IDPS] HIGH THREAT - Malware Detection detected: keyword 'malware' from 192.168.1.20
+2026-03-19 10:30:56,217 - INFO - [FIREWALL] IP 192.168.1.20 already blocked
+2026-03-19 10:30:56,217 - WARNING - [SOC-SOAR] Incident triggered: {'ip': '192.168.1.20', 'description': 'malware upload', 'threat_type': 'malware', 'category': 'Malware Detection', 'severity': 'HIGH'}
+2026-03-19 10:30:56,218 - INFO - [SOC-SOAR] 192.168.1.20 already quarantined
+2026-03-19 10:30:56,218 - INFO - [SIEM] Event collected: {'ip': '192.168.1.20', 'description': 'malware upload', 'detection': {'suspicious': True, 'threat_type': 'malware', 'category': 'Malware Detection', 'severity': 'HIGH', 'keyword': 'malware', 'source_ip': '192.168.1.20', 'timestamp': '2026-03-19 10:30:56', 'details': 'malware upload'}}
+2026-03-19 10:30:56,711 - INFO - [SIMULATION] Incoming packet: 'exploit SQL injection' from 192.168.1.200
+2026-03-19 10:30:56,712 - ERROR - [IDPS] CRITICAL THREAT - Exploit Attempt detected: keyword 'exploit' from 192.168.1.200
+2026-03-19 10:30:56,712 - INFO - [FIREWALL] IP 192.168.1.200 already blocked
+2026-03-19 10:30:56,713 - WARNING - [SOC-SOAR] Incident triggered: {'ip': '192.168.1.200', 'description': 'exploit SQL injection', 'threat_type': 'exploit', 'category': 'Exploit Attempt', 'severity': 'CRITICAL'}
+2026-03-19 10:30:56,714 - INFO - [SOC-SOAR] 192.168.1.200 already quarantined
+2026-03-19 10:30:56,716 - INFO - [SIEM] Event collected: {'ip': '192.168.1.200', 'description': 'exploit SQL injection', 'detection': {'suspicious': True, 'threat_type': 'exploit', 'category': 'Exploit Attempt', 'severity': 'CRITICAL', 'keyword': 'exploit', 'source_ip': '192.168.1.200', 'timestamp': '2026-03-19 10:30:56', 'details': 'exploit SQL injection'}}
+2026-03-19 10:30:57,203 - INFO - [SIMULATION] Incoming packet: 'hacked shell' from 192.168.1.10
+2026-03-19 10:30:57,206 - ERROR - [IDPS] CRITICAL THREAT - Intrusion Attempt detected: keyword 'hacked' from 192.168.1.10
+2026-03-19 10:30:57,206 - INFO - [FIREWALL] IP 192.168.1.10 already blocked
+2026-03-19 10:30:57,209 - WARNING - [SOC-SOAR] Incident triggered: {'ip': '192.168.1.10', 'description': 'hacked shell', 'threat_type': 'intrusion', 'category': 'Intrusion Attempt', 'severity': 'CRITICAL'}
+2026-03-19 10:30:57,209 - INFO - [SOC-SOAR] 192.168.1.10 already quarantined
+2026-03-19 10:30:57,209 - INFO - [SIEM] Event collected: {'ip': '192.168.1.10', 'description': 'hacked shell', 'detection': {'suspicious': True, 'threat_type': 'intrusion', 'category': 'Intrusion Attempt', 'severity': 'CRITICAL', 'keyword': 'hacked', 'source_ip': '192.168.1.10', 'timestamp': '2026-03-19 10:30:57', 'details': 'hacked shell'}}
+2026-03-19 10:30:57,542 - INFO - [SIMULATION] Incoming packet: 'reconnaissance scan' from 192.168.1.25
+2026-03-19 10:30:57,544 - WARNING - [IDPS] MEDIUM THREAT - Reconnaissance detected: keyword 'scan' from 192.168.1.25
+2026-03-19 10:30:57,544 - INFO - [FIREWALL] IP 192.168.1.25 already blocked
+2026-03-19 10:30:57,545 - WARNING - [SOC-SOAR] Incident triggered: {'ip': '192.168.1.25', 'description': 'reconnaissance scan', 'threat_type': 'reconnaissance', 'category': 'Reconnaissance', 'severity': 'MEDIUM'}
+2026-03-19 10:30:57,545 - INFO - [SOC-SOAR] 192.168.1.25 already quarantined
+2026-03-19 10:30:57,546 - INFO - [SIEM] Event collected: {'ip': '192.168.1.25', 'description': 'reconnaissance scan', 'detection': {'suspicious': True, 'threat_type': 'reconnaissance', 'category': 'Reconnaissance', 'severity': 'MEDIUM', 'keyword': 'scan', 'source_ip': '192.168.1.25', 'timestamp': '2026-03-19 10:30:57', 'details': 'reconnaissance scan'}}
+2026-03-19 10:30:57,761 - INFO - [SIMULATION] Incoming packet: 'exploit SQL injection' from 192.168.1.100
+2026-03-19 10:30:57,762 - ERROR - [IDPS] CRITICAL THREAT - Exploit Attempt detected: keyword 'exploit' from 192.168.1.100
+2026-03-19 10:30:57,762 - INFO - [FIREWALL] IP 192.168.1.100 already blocked
+2026-03-19 10:30:57,763 - WARNING - [SOC-SOAR] Incident triggered: {'ip': '192.168.1.100', 'description': 'exploit SQL injection', 'threat_type': 'exploit', 'category': 'Exploit Attempt', 'severity': 'CRITICAL'}
+2026-03-19 10:30:57,763 - INFO - [SOC-SOAR] 192.168.1.100 already quarantined
+2026-03-19 10:30:57,764 - INFO - [SIEM] Event collected: {'ip': '192.168.1.100', 'description': 'exploit SQL injection', 'detection': {'suspicious': True, 'threat_type': 'exploit', 'category': 'Exploit Attempt', 'severity': 'CRITICAL', 'keyword': 'exploit', 'source_ip': '192.168.1.100', 'timestamp': '2026-03-19 10:30:57', 'details': 'exploit SQL injection'}}
+2026-03-19 10:30:58,201 - INFO - [SIMULATION] Attack simulation completed
+2026-03-19 10:30:58,213 - INFO - [SIEM] Total suspicious events: 24
+2026-03-19 10:30:58,213 - WARNING - [AI-ML] Could not run analysis: 'AIMLModule' object has no attribute 'train_and_predict'

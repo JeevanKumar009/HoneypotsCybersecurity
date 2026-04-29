@@ -1,0 +1,29 @@
+{% extends 'admins/adminbase.html'%}
+{%load static%}
+{%block contents%}
+
+
+<h2>Admin Home</h2>
+<p>
+    Honeypots are designed to function as deceptive elements
+    within the network, mimicking legitimate systems or services
+    to lure attackers. Positioned behind firewalls, they serve as
+    secondary layers of defense, capturing traffic that may have
+    evaded initial detection.  This strategic placement ensures
+    that operational systems are insulated from direct harm while
+    suspicious activities are analyzed in a controlled environment.
+    The captured data, including payloads, attacker commands,
+    and interaction logs, is crucial for understanding the methods
+    and objectives of malicious actors . The integration with
+    routing control further enhances the efficacy of honeypots.
+    Routing protocols are configured to divert traffic flagged as
+    suspicious by firewalls to honeypot systems. This targeted
+    redirection not only isolates malicious traffic but also prevents
+    the operational network from being overwhelmed by attack
+    attempts. By leveraging real-time traffic assessments, routing
+    controls ensure that honeypots receive interactions from potential attackers, maximizing their utility as
+    investigative tools
+</p>
+
+
+{%endblock%}

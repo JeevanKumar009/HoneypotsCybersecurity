@@ -1,0 +1,537 @@
+{% extends 'users/userbase.html' %}
+{% load static %}
+
+{% block contents %}
+
+<div class="dashboard-header">
+    <div>
+        <h2 style="display: flex; align-items: center; gap: 1rem;">
+            🛡️ Security Dashboard
+            <span class="badge" style="background: rgba(102, 126, 234, 0.2); color: #667eea;">Real-time Monitoring</span>&nbsp;
+        </h2>
+    </div>
+<div class="dashboard-actions">
+    <button class="btn btn-secondary" onclick="location.reload()">🔄 Refresh</button>
+    <button class="btn btn-primary" onclick="printReport()">🖨️ Print Report</button>
+    <button class="btn btn-success" onclick="downloadReport()">⬇️ Download Report</button>
+</div>
+</div>
+
+<!-- Stats Grid -->
+<div class="stats-grid">
+    <div class="stat-card stat-primary">
+        <div class="stat-icon">🚨</div>
+        <div class="stat-content">
+            <div class="stat-value">{{ total_attacks|default:"0" }}</div>
+            <div class="stat-label">Threats Detected</div>
+        </div>
+    </div>
+    
+    <div class="stat-card stat-info">
+        <div class="stat-icon">ℹ️</div>
+        <div class="stat-content">
+            <div class="stat-value">{{ total_info_events|default:"0" }}</div>
+            <div class="stat-label">Normal Events</div>
+        </div>
+    </div>
+    
+    <div class="stat-card stat-warning">
+        <div class="stat-icon">👤</div>
+        <div class="stat-content">
+            <div class="stat-value">{{ top_attackers|length|default:"0" }}</div>
+            <div class="stat-label">Unique Attackers</div>
+        </div>
+    </div>
+    
+    <div class="stat-card stat-danger">
+        <div class="stat-icon">⚠️</div>
+        <div class="stat-content">
+            <div class="stat-value">
+                <span class="threat-indicator threat-{{ threat_color|default:'low' }}" 
+                      style="font-size: 1.2rem; padding: 0.5rem 1rem;">
+                    {{ threat_level|default:"Low" }}
+                </span>
+            </div>
+            <div class="stat-label">Threat Level</div>
+        </div>
+    </div>
+</div>
+
+<!-- Component Stats Grid -->
+<div class="stats-grid" style="margin-top: 2rem;">
+    <div class="stat-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+        <div class="stat-icon">🔥</div>
+        <div class="stat-content">
+            <div class="stat-value" style="color: white;">{{ firewall_count|default:"0" }}</div>
+            <div class="stat-label" style="color: rgba(255,255,255,0.9);">Firewall Blocks</div>
+        </div>
+    </div>
+    
+    <div class="stat-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+        <div class="stat-icon">🔍</div>
+        <div class="stat-content">
+            <div class="stat-value" style="color: white;">{{ idps_count|default:"0" }}</div>
+            <div class="stat-label" style="color: rgba(255,255,255,0.9);">IDPS Detections</div>
+        </div>
+    </div>
+    
+    <div class="stat-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+        <div class="stat-icon">🎯</div>
+        <div class="stat-content">
+            <div class="stat-value" style="color: white;">{{ soc_count|default:"0" }}</div>
+            <div class="stat-label" style="color: rgba(255,255,255,0.9);">SOC Incidents</div>
+        </div>
+    </div>
+    
+    <div class="stat-card" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+        <div class="stat-icon">🔒</div>
+        <div class="stat-content">
+            <div class="stat-value" style="color: white;">{{ quarantine_count|default:"0" }}</div>
+            <div class="stat-label" style="color: rgba(255,255,255,0.9);">Quarantined</div>
+        </div>
+    </div>
+</div>
+
+<!-- Dashboard Grid -->
+<div class="dashboard-grid">
+    <!-- Attack Types Distribution -->
+    <div class="dashboard-card">
+        <div class="card-header">
+            <h3>📊 Attack Types Distribution</h3>
+            <span class="badge">{{ attack_types|length }} Types</span>
+        </div>
+        <div class="card-body">
+            {% if attack_types %}
+                <div class="threat-stats">
+                    {% for type, count in attack_types.items %}
+                        <div class="threat-item">
+                            <div class="threat-label">{{ type|title }}</div>
+                            <div class="threat-bar">
+                                <div class="threat-fill" style="width: {% widthratio count total_attacks 100 %}%"></div>
+                            </div>
+                            <div class="threat-count">{{ count }}</div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <p>No attack data available</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Top Attacker IPs -->
+    <div class="dashboard-card">
+        <div class="card-header">
+            <h3>🎯 Top Attacker IPs</h3>
+            <span class="badge">Top {{ top_attackers|length }}</span>
+        </div>
+        <div class="card-body">
+            {% if top_attackers %}
+                <div class="ip-list">
+                    {% for ip, count in top_attackers %}
+                        <div class="ip-item">
+                            <span class="ip-address">{{ ip }}</span>
+                            <span class="ip-status">{{ count }} attacks</span>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <p>No attacker data available</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Firewall Blocks -->
+    <div class="dashboard-card full-width">
+        <div class="card-header" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+            <h3>🔥 Firewall Blocks</h3>
+            <span class="badge" style="background: rgba(255,255,255,0.2);">{{ firewall_count }} Total</span>
+        </div>
+        <div class="card-body">
+            {% if firewall_blocks %}
+                <div class="log-container">
+                    {% for log in firewall_blocks %}
+                        <div class="log-entry log-warning">
+                            <div class="log-time">{{ log|slice:":23" }}</div>
+                            <div class="log-level">WARNING</div>
+                            <div class="log-component">FIREWALL</div>
+                            <div class="log-message">{{ log }}</div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <p>No firewall blocks recorded</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- IDPS Detections -->
+    <div class="dashboard-card full-width">
+        <div class="card-header" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white;">
+            <h3>🔍 IDPS Detections</h3>
+            <span class="badge" style="background: rgba(255,255,255,0.2);">{{ idps_count }} Total</span>
+        </div>
+        <div class="card-body">
+            {% if idps_detections %}
+                <div class="log-container">
+                    {% for log in idps_detections %}
+                        <div class="log-entry log-warning">
+                            <div class="log-time">{{ log|slice:":23" }}</div>
+                            <div class="log-level">WARNING</div>
+                            <div class="log-component">IDPS</div>
+                            <div class="log-message">{{ log }}</div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <p>No IDPS detections recorded</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- SOC Incidents -->
+    <div class="dashboard-card full-width">
+        <div class="card-header" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white;">
+            <h3>🎯 SOC-SOAR Incidents</h3>
+            <span class="badge" style="background: rgba(255,255,255,0.2);">{{ soc_count }} Total</span>
+        </div>
+        <div class="card-body">
+            {% if soc_incidents %}
+                <div class="log-container">
+                    {% for log in soc_incidents %}
+                        <div class="log-entry log-warning">
+                            <div class="log-time">{{ log|slice:":23" }}</div>
+                            <div class="log-level">WARNING</div>
+                            <div class="log-component">SOC-SOAR</div>
+                            <div class="log-message">{{ log }}</div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <p>No SOC incidents recorded</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Quarantine Actions -->
+    <div class="dashboard-card full-width">
+        <div class="card-header" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); color: white;">
+            <h3>🔒 Quarantine Actions</h3>
+            <span class="badge" style="background: rgba(255,255,255,0.2);">{{ quarantine_count }} Total</span>
+        </div>
+        <div class="card-body">
+            {% if quarantine_actions %}
+                <div class="log-container">
+                    {% for log in quarantine_actions %}
+                        <div class="log-entry log-info" style="border-left: 4px solid #fa709a;">
+                            <div class="log-time">{{ log|slice:":23" }}</div>
+                            <div class="log-level" style="background: #fa709a;">ACTION</div>
+                            <div class="log-component">SOC-SOAR</div>
+                            <div class="log-message">{{ log }}</div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <p>No quarantine actions recorded</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Warning Events -->
+    <div class="dashboard-card full-width">
+        <div class="card-header" style="background: #e74c3c; color: white;">
+            <h3>⚠️ Warning Events</h3>
+            <span class="badge" style="background: rgba(255,255,255,0.2);">{{ warning_logs|length }} Events</span>
+        </div>
+        <div class="card-body">
+            {% if warning_logs %}
+                <div class="log-container">
+                    {% for log in warning_logs %}
+                        <div class="log-entry log-warning">
+                            <div class="log-time">{{ log|slice:":23" }}</div>
+                            <div class="log-level">WARNING</div>
+                            <div class="log-component">
+                                {% if '[FIREWALL]' in log %}FIREWALL
+                                {% elif '[IDPS]' in log %}IDPS
+                                {% elif '[SOC-SOAR]' in log %}SOC-SOAR
+                                {% elif '[SIEM]' in log %}SIEM
+                                {% else %}SYSTEM{% endif %}
+                            </div>
+                            <div class="log-message">{{ log }}</div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <p>No warning events detected</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Info Events -->
+    <div class="dashboard-card full-width">
+        <div class="card-header" style="background: #3498db; color: white;">
+            <h3>ℹ️ Info Events</h3>
+            <span class="badge" style="background: rgba(255,255,255,0.2);">{{ info_logs|length }} Events</span>
+        </div>
+        <div class="card-body">
+            {% if info_logs %}
+                <div class="log-container">
+                    {% for log in info_logs %}
+                        <div class="log-entry log-info">
+                            <div class="log-time">{{ log|slice:":23" }}</div>
+                            <div class="log-level">INFO</div>
+                            <div class="log-component">
+                                {% if '[FIREWALL]' in log %}FIREWALL
+                                {% elif '[IDPS]' in log %}IDPS
+                                {% elif '[SOC-SOAR]' in log %}SOC-SOAR
+                                {% elif '[SIEM]' in log %}SIEM
+                                {% elif '[SIMULATION]' in log %}SIMULATION
+                                {% elif '[AI-ML]' in log %}AI-ML
+                                {% else %}SYSTEM{% endif %}
+                            </div>
+                            <div class="log-message">{{ log }}</div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <p>No info events available</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- System Information -->
+    <div class="dashboard-card full-width">
+        <div class="card-header">
+            <h3>ℹ️ System Information</h3>
+            <span class="badge">
+                <span id="currentTime"></span>
+            </span>
+        </div>
+        <div class="card-body">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
+                <div style="padding: 1rem; background: #f8f9fa; border-radius: 8px;">
+                    <strong style="color: #667eea;">Server IP:</strong>
+                    <div style="font-family: 'Roboto Mono', monospace; margin-top: 0.5rem; color: #2c3e50;">
+                        {{ ip|default:"N/A" }}
+                    </div>
+                </div>
+                <div style="padding: 1rem; background: #f8f9fa; border-radius: 8px;">
+                    <strong style="color: #667eea;">Total Events:</strong>
+                    <div style="font-family: 'Roboto Mono', monospace; margin-top: 0.5rem; color: #2c3e50;">
+                        {{ total_log_lines|default:"0" }}
+                    </div>
+                </div>
+                <div style="padding: 1rem; background: #f8f9fa; border-radius: 8px;">
+                    <strong style="color: #667eea;">Auto-Refresh:</strong>
+                    <div style="font-family: 'Roboto Mono', monospace; margin-top: 0.5rem; color: #2c3e50;">
+                        Every 30 seconds
+                    </div>
+                </div>
+                <div style="padding: 1rem; background: #f8f9fa; border-radius: 8px;">
+                    <strong style="color: #667eea;">Status:</strong>
+                    <div style="font-family: 'Roboto Mono', monospace; margin-top: 0.5rem; color: #27ae60;">
+                        🟢 Online
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.threat-indicator {
+    display: inline-block;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.threat-low { 
+    background: #27ae60; 
+    color: white; 
+}
+
+.threat-medium { 
+    background: #f39c12; 
+    color: white; 
+}
+
+.threat-high { 
+    background: #e74c3c; 
+    color: white; 
+}
+
+.stat-info {
+    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+}
+
+.log-container {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.log-entry {
+    display: grid;
+    grid-template-columns: 180px 80px 100px 1fr;
+    gap: 1rem;
+    padding: 0.75rem;
+    border-left: 4px solid #ddd;
+    margin-bottom: 0.5rem;
+    background: #f8f9fa;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+.log-warning {
+    border-left-color: #e74c3c;
+    background: #fef5f5;
+}
+
+.log-info {
+    border-left-color: #3498db;
+    background: #f0f8ff;
+}
+
+.log-time {
+    font-family: 'Roboto Mono', monospace;
+    color: #7f8c8d;
+    font-size: 0.85rem;
+}
+
+.log-level {
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 0.75rem;
+    text-align: center;
+    background: #e74c3c;
+    color: white;
+}
+
+.log-info .log-level {
+    background: #3498db;
+}
+
+.log-component {
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 0.75rem;
+    text-align: center;
+    background: #667eea;
+    color: white;
+}
+
+.log-message {
+    color: #2c3e50;
+    word-break: break-word;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 2rem;
+    color: #7f8c8d;
+}
+</style>
+<style>
+@media print {
+    body {
+        background: white !important;
+    }
+
+    .dashboard-actions,
+    button {
+        display: none !important;
+    }
+
+    .dashboard-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .log-container {
+        max-height: none !important;
+        overflow: visible !important;
+    }
+}
+</style>
+
+<script>
+// Update current time
+function updateTime() {
+    const now = new Date();
+    const timeString = now.toLocaleTimeString('en-US', { 
+        hour: '2-digit', 
+        minute: '2-digit', 
+        second: '2-digit' 
+    });
+    document.getElementById('currentTime').textContent = timeString;
+}
+updateTime();
+setInterval(updateTime, 1000);
+
+// Auto-refresh every 30 seconds
+setTimeout(function() {
+    location.reload();
+}, 30000);
+
+// Smooth scroll for log containers
+document.addEventListener('DOMContentLoaded', function() {
+    const logContainers = document.querySelectorAll('.log-container');
+    logContainers.forEach(container => {
+        container.scrollTop = container.scrollHeight;
+    });
+});
+</script>
+<script>
+function printReport() {
+    window.print();
+}
+</script>
+<script>
+function downloadReport() {
+    let reportText = `
+SECURITY DASHBOARD REPORT
+==========================
+Date: ${new Date().toLocaleString()}
+
+Threats Detected: {{ total_attacks }}
+Normal Events: {{ total_info_events }}
+Unique Attackers: {{ top_attackers|length }}
+Threat Level: {{ threat_level }}
+
+Firewall Blocks: {{ firewall_count }}
+IDPS Detections: {{ idps_count }}
+SOC Incidents: {{ soc_count }}
+Quarantined: {{ quarantine_count }}
+
+---- END OF REPORT ----
+`;
+
+    const blob = new Blob([reportText], { type: "text/plain;charset=utf-8" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "security_report.txt";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+}
+</script>
+
+
+{% endblock %}

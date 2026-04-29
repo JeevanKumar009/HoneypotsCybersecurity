@@ -1,0 +1,26 @@
+{% extends 'users/userbase.html'%}
+{%load static%}
+{%block contents%}
+
+
+<h2>User Home</h2><br>
+<h3>Your IP: {{ip}}</h3>
+<p>
+    The deployment of honeypots in conjunction with firewalls
+    necessitates careful planning to optimize their effectiveness.
+    Honeypots are typically placed in network segments that
+    attackers are likely to target, such as those mimicking highvalue assets like databases or application servers. This
+    strategic placement increases the likelihood of engagement by
+    malicious entities and allows for more comprehensive data
+    collection . A significant advantage of this integration is the
+    dynamic updating of firewall rules based on insights gained
+    from honeypot interactions. For instance, data about new
+    attack signatures, exploited vulnerabilities, or malicious IP addresses gathered by honeypots is used to refine
+    firewall
+    configurations. This feedback loop ensures that the primary
+    defense mechanisms adapt continuously to emerging threats,
+    enhancing the network’s resilience against cyberattacks.
+</p>
+
+
+{%endblock%}

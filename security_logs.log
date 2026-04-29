@@ -1,0 +1,90 @@
+2026-01-06 20:52:52,854 - INFO - [SIMULATION] Incoming packet: 'reconnaissance scan' from 192.168.1.200
+2026-01-06 20:52:53,175 - INFO - [SIMULATION] Incoming packet: 'ddos attempt' from 192.168.1.200
+2026-01-06 20:52:53,176 - WARNING - [IDPS] Suspicious activity detected: ddos attempt from 192.168.1.200
+2026-01-06 20:52:53,177 - WARNING - [FIREWALL] Blocking IP address: 192.168.1.200
+2026-01-06 20:52:53,178 - INFO - [SOC-SOAR] Action taken: Auto-quarantine 192.168.1.200
+2026-01-06 20:52:53,178 - INFO - [SIEM] Event collected from 192.168.1.200: ddos attempt
+2026-01-06 20:52:53,493 - INFO - [SIMULATION] Incoming packet: 'exploit SQL injection' from 192.168.1.200
+2026-01-06 20:52:53,495 - WARNING - [IDPS] Suspicious activity detected: exploit SQL injection from 192.168.1.200
+2026-01-06 20:52:53,496 - WARNING - [FIREWALL] Blocking IP address: 192.168.1.200
+2026-01-06 20:52:53,496 - INFO - [SOC-SOAR] Action taken: Auto-quarantine 192.168.1.200
+2026-01-06 20:52:53,497 - INFO - [SIEM] Event collected from 192.168.1.200: exploit SQL injection
+2026-01-06 20:52:53,940 - INFO - [SIMULATION] Incoming packet: 'ddos attempt' from 192.168.1.10
+2026-01-06 20:52:53,941 - WARNING - [IDPS] Suspicious activity detected: ddos attempt from 192.168.1.10
+2026-01-06 20:52:53,942 - WARNING - [FIREWALL] Blocking IP address: 192.168.1.10
+2026-01-06 20:52:53,942 - INFO - [SOC-SOAR] Action taken: Auto-quarantine 192.168.1.10
+2026-01-06 20:52:53,944 - INFO - [SIEM] Event collected from 192.168.1.10: ddos attempt
+2026-01-06 20:52:54,322 - INFO - [SIMULATION] Incoming packet: 'safe browsing' from 192.168.1.20
+2026-01-06 20:52:54,801 - INFO - [SIMULATION] Incoming packet: 'safe browsing' from 192.168.1.20
+2026-01-06 20:52:55,228 - INFO - [SIMULATION] Incoming packet: 'hacked shell' from 192.168.1.20
+2026-01-06 20:52:55,228 - WARNING - [IDPS] Suspicious activity detected: hacked shell from 192.168.1.20
+2026-01-06 20:52:55,229 - WARNING - [FIREWALL] Blocking IP address: 192.168.1.20
+2026-01-06 20:52:55,229 - INFO - [SOC-SOAR] Action taken: Auto-quarantine 192.168.1.20
+2026-01-06 20:52:55,229 - INFO - [SIEM] Event collected from 192.168.1.20: hacked shell
+2026-01-06 20:52:55,675 - INFO - [SIMULATION] Incoming packet: 'reconnaissance scan' from 192.168.1.10
+2026-01-06 20:52:55,850 - INFO - [SIMULATION] Incoming packet: 'safe browsing' from 192.168.1.15
+2026-01-06 20:52:56,282 - INFO - [SIMULATION] Incoming packet: 'hacked shell' from 192.168.1.10
+2026-01-06 20:52:56,282 - WARNING - [IDPS] Suspicious activity detected: hacked shell from 192.168.1.10
+2026-01-06 20:52:56,283 - WARNING - [FIREWALL] Blocking IP address: 192.168.1.10
+2026-01-06 20:52:56,284 - INFO - [SOC-SOAR] Action taken: Auto-quarantine 192.168.1.10
+2026-01-06 20:52:56,284 - INFO - [SIEM] Event collected from 192.168.1.10: hacked shell
+2026-01-06 20:52:56,784 - INFO - [SIMULATION] Incoming packet: 'ddos attempt' from 192.168.1.100
+2026-01-06 20:52:56,784 - WARNING - [IDPS] Suspicious activity detected: ddos attempt from 192.168.1.100
+2026-01-06 20:52:56,786 - WARNING - [FIREWALL] Blocking IP address: 192.168.1.100
+2026-01-06 20:52:56,787 - INFO - [SOC-SOAR] Action taken: Auto-quarantine 192.168.1.100
+2026-01-06 20:52:56,788 - INFO - [SIEM] Event collected from 192.168.1.100: ddos attempt
+2026-01-06 20:52:56,947 - INFO - [SIMULATION] Incoming packet: 'hacked shell' from 192.168.1.25
+2026-01-06 20:52:56,974 - WARNING - [IDPS] Suspicious activity detected: hacked shell from 192.168.1.25
+2026-01-06 20:52:57,001 - WARNING - [FIREWALL] Blocking IP address: 192.168.1.25
+2026-01-06 20:52:57,027 - INFO - [SOC-SOAR] Action taken: Auto-quarantine 192.168.1.25
+2026-01-06 20:52:57,031 - INFO - [SIEM] Event collected from 192.168.1.25: hacked shell
+2026-01-06 20:52:57,431 - INFO - [SIMULATION] Incoming packet: 'phishing payload' from 192.168.1.50
+2026-01-06 20:52:57,547 - INFO - [SIMULATION] Incoming packet: 'ddos attempt' from 192.168.1.100
+2026-01-06 20:52:57,547 - WARNING - [IDPS] Suspicious activity detected: ddos attempt from 192.168.1.100
+2026-01-06 20:52:57,547 - WARNING - [FIREWALL] Blocking IP address: 192.168.1.100
+2026-01-06 20:52:57,548 - INFO - [SOC-SOAR] Action taken: Auto-quarantine 192.168.1.100
+2026-01-06 20:52:57,548 - INFO - [SIEM] Event collected from 192.168.1.100: ddos attempt
+2026-01-06 20:52:57,851 - INFO - [SIMULATION] Incoming packet: 'normal login' from 192.168.1.25
+2026-01-06 20:52:58,224 - INFO - [SIMULATION] Incoming packet: 'hacked shell' from 192.168.1.15
+2026-01-06 20:52:58,226 - WARNING - [IDPS] Suspicious activity detected: hacked shell from 192.168.1.15
+2026-01-06 20:52:58,226 - WARNING - [FIREWALL] Blocking IP address: 192.168.1.15
+2026-01-06 20:52:58,226 - INFO - [SOC-SOAR] Action taken: Auto-quarantine 192.168.1.15
+2026-01-06 20:52:58,226 - INFO - [SIEM] Event collected from 192.168.1.15: hacked shell
+2026-01-06 20:52:58,589 - INFO - [SIMULATION] Incoming packet: 'exploit SQL injection' from 192.168.1.15
+2026-01-06 20:52:58,589 - WARNING - [IDPS] Suspicious activity detected: exploit SQL injection from 192.168.1.15
+2026-01-06 20:52:58,590 - WARNING - [FIREWALL] Blocking IP address: 192.168.1.15
+2026-01-06 20:52:58,590 - INFO - [SOC-SOAR] Action taken: Auto-quarantine 192.168.1.15
+2026-01-06 20:52:58,590 - INFO - [SIEM] Event collected from 192.168.1.15: exploit SQL injection
+2026-01-06 20:52:58,796 - INFO - [SIMULATION] Incoming packet: 'malware upload' from 192.168.1.25
+2026-01-06 20:52:58,796 - WARNING - [IDPS] Suspicious activity detected: malware upload from 192.168.1.25
+2026-01-06 20:52:58,798 - WARNING - [FIREWALL] Blocking IP address: 192.168.1.25
+2026-01-06 20:52:58,798 - INFO - [SOC-SOAR] Action taken: Auto-quarantine 192.168.1.25
+2026-01-06 20:52:58,798 - INFO - [SIEM] Event collected from 192.168.1.25: malware upload
+2026-01-06 20:52:58,948 - INFO - [SIMULATION] Incoming packet: 'safe browsing' from 192.168.1.50
+2026-01-06 20:52:59,339 - INFO - [SIMULATION] Incoming packet: 'port scan attempt' from 192.168.1.10
+2026-01-06 20:52:59,734 - INFO - [SIMULATION] Incoming packet: 'safe browsing' from 192.168.1.15
+2026-01-06 20:52:59,846 - INFO - [SIMULATION] Incoming packet: 'malware upload' from 192.168.1.100
+2026-01-06 20:52:59,848 - WARNING - [IDPS] Suspicious activity detected: malware upload from 192.168.1.100
+2026-01-06 20:52:59,849 - WARNING - [FIREWALL] Blocking IP address: 192.168.1.100
+2026-01-06 20:52:59,850 - INFO - [SOC-SOAR] Action taken: Auto-quarantine 192.168.1.100
+2026-01-06 20:52:59,851 - INFO - [SIEM] Event collected from 192.168.1.100: malware upload
+2026-01-06 20:53:00,039 - INFO - [SIMULATION] Incoming packet: 'reconnaissance scan' from 192.168.1.20
+2026-01-06 20:53:00,516 - INFO - [SIMULATION] Incoming packet: 'exploit SQL injection' from 192.168.1.100
+2026-01-06 20:53:00,517 - WARNING - [IDPS] Suspicious activity detected: exploit SQL injection from 192.168.1.100
+2026-01-06 20:53:00,518 - WARNING - [FIREWALL] Blocking IP address: 192.168.1.100
+2026-01-06 20:53:00,519 - INFO - [SOC-SOAR] Action taken: Auto-quarantine 192.168.1.100
+2026-01-06 20:53:00,521 - INFO - [SIEM] Event collected from 192.168.1.100: exploit SQL injection
+2026-01-06 20:53:00,766 - INFO - [SIMULATION] Incoming packet: 'safe browsing' from 192.168.1.50
+2026-01-06 20:53:01,007 - INFO - [SIMULATION] Incoming packet: 'phishing payload' from 192.168.1.10
+2026-01-06 20:53:01,449 - INFO - [SIMULATION] Incoming packet: 'port scan attempt' from 192.168.1.25
+2026-01-06 20:53:01,832 - INFO - [SIMULATION] Incoming packet: 'exploit SQL injection' from 192.168.1.25
+2026-01-06 20:53:01,839 - WARNING - [IDPS] Suspicious activity detected: exploit SQL injection from 192.168.1.25
+2026-01-06 20:53:01,840 - WARNING - [FIREWALL] Blocking IP address: 192.168.1.25
+2026-01-06 20:53:01,840 - INFO - [SOC-SOAR] Action taken: Auto-quarantine 192.168.1.25
+2026-01-06 20:53:01,840 - INFO - [SIEM] Event collected from 192.168.1.25: exploit SQL injection
+2026-01-06 20:53:02,037 - INFO - [SIMULATION] Incoming packet: 'safe browsing' from 192.168.1.100
+2026-01-06 20:53:02,404 - INFO - [SIMULATION] Incoming packet: 'exploit SQL injection' from 192.168.1.20
+2026-01-06 20:53:02,405 - WARNING - [IDPS] Suspicious activity detected: exploit SQL injection from 192.168.1.20
+2026-01-06 20:53:02,405 - WARNING - [FIREWALL] Blocking IP address: 192.168.1.20
+2026-01-06 20:53:02,405 - INFO - [SOC-SOAR] Action taken: Auto-quarantine 192.168.1.20
+2026-01-06 20:53:02,405 - INFO - [SIEM] Event collected from 192.168.1.20: exploit SQL injection

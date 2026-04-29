@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block contents %}
+
+<div class="register-container">
+    <div class="register-card">
+        <div class="login-header">
+            <h2>User Registration</h2>
+        </div>
+
+        <form action="{% url 'UserRegisterActions' %}" method="POST">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="{{ form.name.id_for_label }}">Full Name</label>
+                {{ form.name }}
+                {% if form.name.errors %}
+                    <small style="color: #e74c3c;">{{ form.name.errors }}</small>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.loginid.id_for_label }}">Login ID</label>
+                {{ form.loginid }}
+                {% if form.loginid.errors %}
+                    <small style="color: #e74c3c;">{{ form.loginid.errors }}</small>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.password.id_for_label }}">Password</label>
+                {{ form.password }}
+                <small style="color: #7f8c8d; font-size: 0.85rem;">Must contain uppercase, lowercase, number, and 8+ characters</small>
+                {% if form.password.errors %}
+                    <small style="color: #e74c3c;">{{ form.password.errors }}</small>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.mobile.id_for_label }}">Mobile Number</label>
+                {{ form.mobile }}
+                {% if form.mobile.errors %}
+                    <small style="color: #e74c3c;">{{ form.mobile.errors }}</small>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.email.id_for_label }}">Email Address</label>
+                {{ form.email }}
+                {% if form.email.errors %}
+                    <small style="color: #e74c3c;">{{ form.email.errors }}</small>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.locality.id_for_label }}">Locality</label>
+                {{ form.locality }}
+                {% if form.locality.errors %}
+                    <small style="color: #e74c3c;">{{ form.locality.errors }}</small>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.address.id_for_label }}">Address</label>
+                {{ form.address }}
+                {% if form.address.errors %}
+                    <small style="color: #e74c3c;">{{ form.address.errors }}</small>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.city.id_for_label }}">City</label>
+                {{ form.city }}
+                {% if form.city.errors %}
+                    <small style="color: #e74c3c;">{{ form.city.errors }}</small>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.state.id_for_label }}">State</label>
+                {{ form.state }}
+                {% if form.state.errors %}
+                    <small style="color: #e74c3c;">{{ form.state.errors }}</small>
+                {% endif %}
+            </div>
+
+            {{ form.status }}
+
+            <button class="btn btn-primary btn-full" type="submit">
+                Register Account
+            </button>
+
+            {% if messages %}
+            <div class="message-container">
+                {% for message in messages %}
+                <div class="message message-{{ message.tags|default:'info' }}">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+        </form>
+    </div>
+</div>
+
+{% endblock %}
